@@ -6,7 +6,7 @@
 <title>3EEK</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Prompt:wght=600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 :root{
@@ -18,18 +18,22 @@
   --g2:#333333;
   --g3:#666666;
   --g4:#aaaaaa;
-  --done:#222222; /* 更暗的完成事项颜色 */
+  --done:#555555; 
+  --done-dim:rgba(255,255,255,0.25); 
   --dim:rgba(255,255,255,0.03);
-  --dim2:rgba(255,255,255,0.06);
+  --dim2:rgba(255,255,255,0.08);
   --sep:rgba(255,255,255,0.08);
+  /* 使用打字机字体 */
+  --font-typewriter: 'Special Elite', 'Courier New', Courier, monospace;
+  --font-mono: 'Courier Prime', 'Courier New', Courier, monospace;
 }
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--white);-webkit-user-select:none;user-select:none;}
-body{display:flex;flex-direction:column;font-family:'Courier New',Courier,monospace;}
+body{display:flex;flex-direction:column;font-family:var(--font-mono);font-weight:700;}
 
-/* ── BAR (Tightened) ── */
-.bar{display:flex;align-items:center;justify-content:space-between;padding:10px 16px;flex-shrink:0;background:var(--bg);position:relative;}
+/* ── BAR (Balanced Layout) ── */
+.bar{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;flex-shrink:0;background:var(--bg);position:relative;border-bottom:1px solid var(--dim);}
 
-/* left side of bar: gear + Saturday button */
+/* Left side of bar: gear and Saturday button */
 .bar-left{display:flex;align-items:center;gap:10px;}
 
 /* gear/edit button */
@@ -38,37 +42,74 @@ body{display:flex;flex-direction:column;font-family:'Courier New',Courier,monosp
 .gear-btn:active{opacity:0.6;}
 .gear-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
-/* top-left Saturday button */
-.sat-btn{background:none;border:1px solid var(--dim2);color:var(--g3);padding:3px 8px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:'Courier New',monospace;font-size:0.52rem;letter-spacing:0.05em;border-radius:2px;transition:color .15s, border-color .15s;}
+/* Saturday button (Styled with a box frame, constantly visible in bar but column hidden) */
+.sat-btn{
+  background:none;
+  border:1.1px solid var(--dim2);
+  color:var(--g3);
+  padding:4px 9px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-typewriter);
+  font-weight:700;
+  font-size:0.56rem;
+  letter-spacing:0.06em;
+  border-radius:2px;
+  transition:color .15s, border-color .15s;
+  height:24px;
+}
 .sat-btn.active{color:var(--blue);border-color:var(--blue);}
 .sat-btn:active{opacity:0.6;}
 
-/* undo/redo center */
-.bar-center{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;}
-.ur-btn{background:none;border:none;color:var(--g3);padding:6px 10px;cursor:pointer;display:flex;align-items:center;transition:color .15s;}
+/* undo/redo center (Tightened) */
+.bar-center{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;}
+.ur-btn{background:none;border:none;color:var(--g3);padding:6px 8px;cursor:pointer;display:flex;align-items:center;transition:color .15s;}
 .ur-btn:not(:disabled):active{color:var(--white);}
 .ur-btn:disabled{opacity:0.15;cursor:default;}
-.ur-btn svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+.ur-btn svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2.0;stroke-linecap:round;stroke-linejoin:round;}
 
-/* week toggle */
-.vtoggle{background:none;border:none;color:var(--g3);padding:6px;cursor:pointer;display:flex;align-items:center;gap:6px;font-family:'Courier New',monospace;font-size:0.56rem;letter-spacing:0.12em;text-transform:uppercase;font-weight:700;transition:color .15s;}
+/* Right side button group */
+.bar-right{display:flex;align-items:center;gap:10px;}
+
+/* Note button (Identical styling to SAT button, perfectly balanced) */
+.note-btn{
+  background:none;
+  border:1.1px solid var(--dim2);
+  color:var(--g3);
+  padding:4px 9px;
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:var(--font-typewriter);
+  font-size:0.56rem;
+  letter-spacing:0.06em;
+  font-weight:700;
+  border-radius:2px;
+  transition:color .15s, border-color .15s;
+  height:24px;
+}
+.note-btn:active{opacity:0.6;}
+
+/* week toggle (Only Icon, Text removed) */
+.vtoggle{background:none;border:none;color:var(--g3);padding:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:color .15s;}
 .vtoggle:active{opacity:0.6;}
 .tsv{width:16px;height:16px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
-/* ── STRIP row (Strictly 7 Days) ── */
+/* ── STRIP row (Strictly 7 Days, NO SAT column here) ── */
 .strip-wrap{display:flex;align-items:stretch;background:var(--bg);flex-shrink:0;}
 .strip{display:flex;flex:1;padding:4px 16px;gap:4px;}
 
 /* day pill */
 .dpill{flex:1;border:none;background:none;display:flex;flex-direction:column;align-items:center;padding:4px 2px 6px;cursor:pointer;border-bottom:2px solid transparent;transition:border-color .15s;position:relative;}
 .dpill.past .pname,.dpill.past .pnum{color:var(--g2);}
-.pname{font-size:0.38rem;letter-spacing:0.14em;color:var(--g3);text-transform:uppercase;margin-bottom:3px;}
-.pnum{font-size:0.95rem;font-weight:700;color:var(--g3);width:24px;height:24px;display:flex;align-items:center;justify-content:center;}
+.pname{font-size:0.5rem;letter-spacing:0.1em;color:var(--g3);text-transform:uppercase;margin-bottom:3px;font-family:var(--font-typewriter);}
+.pnum{font-size:0.95rem;font-weight:700;color:var(--g3);width:24px;height:24px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);}
 .dpill.today{border-bottom-color:var(--blue);}
 .dpill.today .pnum{color:var(--blue);}
 .dpill.active:not(.today) .pnum{color:var(--white);}
-.pdot{width:3px;height:3px;border-radius:50%;background:var(--g3);margin-top:3px;opacity:0;}
-.dpill.has-tasks .pdot{opacity:0.6;}
 
 /* ── MAIN ── */
 .main{flex:1;overflow:hidden;display:flex;flex-direction:column;}
@@ -76,9 +117,11 @@ body{display:flex;flex-direction:column;font-family:'Courier New',Courier,monosp
 /* ── DAY VIEW ── */
 .day-view{height:100%;display:flex;flex-direction:column;}
 
-/* Sub-header line (Tightened) */
-.dv-sub-head{display:flex;align-items:center;justify-content:space-between;padding:2px 16px 8px;flex-shrink:0;background:var(--bg);}
-.dv-name{font-size:2.2rem;font-weight:700;letter-spacing:0.02em;color:var(--white);}
+/* Sub-header line */
+.dv-sub-head{display:flex;align-items:center;justify-content:space-between;padding:6px 16px 8px;flex-shrink:0;background:var(--bg);}
+
+/* 星期标题：首字母大写、字号略缩小、打字机艺术字体 */
+.dv-name{font-size:1.45rem;font-weight:700;letter-spacing:0.02em;color:var(--white);text-transform:none;font-family:var(--font-typewriter);}
 .dv-name.is-past{color:var(--g3);}
 
 /* Right side copy/paste buttons */
@@ -91,45 +134,46 @@ body{display:flex;flex-direction:column;font-family:'Courier New',Courier,monosp
 .tasks-scroll{flex:1;overflow-y:auto;}
 .tasks-scroll::-webkit-scrollbar{display:none;}
 
-/* FOCUS ZONE (Tightened) */
+/* FOCUS ZONE */
 .focus-zone{background:var(--focus-bg);padding:4px 16px;}
 .focus-zone .task-row{border-bottom:none;}
 .focus-sep{height:1px;background:var(--dim);}
 .tasks-zone{padding:4px 16px 100px;background:var(--bg);}
 
-/* task row (Compress padding further) */
+/* task row */
 .task-row{display:flex;align-items:flex-start;gap:10px;padding:3px 0;border-bottom:1px solid var(--dim);position:relative;}
 .task-row.drag-over{border-top:1px solid var(--blue);}
 .task-row.dragging{opacity:0.3;}
 
-.cb{width:15px;height:15px;border:1.5px solid var(--g3);flex-shrink:0;cursor:pointer;margin-top:3px;display:flex;align-items:center;justify-content:center;border-radius:2px;transition:border-color .15s;}
-.cb.on{border-color:var(--done) !important;background:var(--done) !important;}
-.cb .ck{display:none;width:10px;height:10px;stroke:var(--bg);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
+/* Checkbox Style */
+.cb{width:15px;height:15px;border:1.5px solid var(--g3);flex-shrink:0;cursor:pointer;margin-top:3.5px;display:flex;align-items:center;justify-content:center;border-radius:2px;transition:border-color .15s, background .15s;background:transparent;}
+.cb.on{border-color:var(--blue) !important;background:transparent !important;}
+.cb .ck{display:none;width:10px;height:10px;stroke:var(--blue);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;}
 .cb.on .ck{display:block;}
 .cb.ro{cursor:default;}
 
 /* Content Wrap inside Task Row */
 .row-content{flex:1;display:flex;flex-direction:column;position:relative;}
 
-/* Tightened line-height and height */
-.ttxt{width:100%;font-family:'Courier New',Courier,monospace;font-size:18px;line-height:1.3;outline:none;border:none;background:none;resize:none;caret-color:var(--blue);min-height:22px;color:var(--white);-webkit-user-select:text;user-select:text;}
-.ttxt.done{color:var(--done) !important;text-decoration:line-through;}
+/* Typography and height for input area */
+.ttxt{width:100%;font-family:var(--font-mono);font-weight:700;font-size:16px;line-height:1.4;outline:none;border:none;background:none;resize:none;caret-color:var(--blue);min-height:22px;color:var(--white);-webkit-user-select:text;user-select:text;transition:opacity 0.15s;}
+.ttxt.done{color:var(--g3) !important;text-decoration:line-through;opacity:0.4;}
 .ttxt[readonly]{color:var(--g3);cursor:default;}
 
-/* Important branding blue for first row */
-.focus-row .ttxt{font-weight:700;color:var(--blue) !important;}
-.focus-row .ttxt.done{color:var(--done) !important;}
+/* Focus first row stylings */
+.focus-row .ttxt{font-weight:700;color:var(--blue) !important;font-family:var(--font-typewriter);font-size:17px;}
+.focus-row .ttxt.done{color:var(--g3) !important;}
 
-/* Single Row Action Group: Positioned at the bottom-right of the row */
+/* Row actions */
 .row-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:1px;flex-shrink:0;opacity:0.7;}
 .task-row:hover .row-actions{opacity:1;}
 
-/* drag handle: Only visible in edit mode, replaces other buttons */
+/* drag handle */
 .drag-handle{display:none;align-items:center;justify-content:center;cursor:grab;color:var(--g3);width:46px;height:16px;margin-top:1px;touch-action:none;}
 .drag-handle:active{cursor:grabbing;color:var(--white);}
 .drag-handle svg{width:36px;height:10px;}
 
-/* Edit Mode Switching rules */
+/* Edit Mode rules */
 body.edit-mode .row-actions{display:none !important;}
 body.edit-mode .cb{display:none !important;}
 body.edit-mode .drag-handle{display:flex !important;}
@@ -139,28 +183,28 @@ body.edit-mode .drag-handle{display:flex !important;}
 .btn-ic.del:active{color:#b03030;}
 .btn-ic svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
 
-/* Input Row (Tightened) */
+/* Input Row */
 .add-row{display:flex;align-items:center;padding:4px 0;}
-.add-inp{flex:1;background:none;border:none;font-family:'Courier New',Courier,monospace;font-size:18px;color:var(--white);outline:none;caret-color:var(--blue);-webkit-user-select:text;user-select:text;}
+.add-inp{flex:1;background:none;border:none;font-family:var(--font-mono);font-weight:700;font-size:16px;color:var(--white);outline:none;caret-color:var(--blue);-webkit-user-select:text;user-select:text;}
 
-/* ── WEEK VIEW ── */
-.week-view{height:100%;display:grid;grid-template-columns:repeat(8,1fr);gap:1px;background:var(--dim);}
+/* ── WEEK VIEW (Strictly 7 columns layout) ── */
+.week-view{height:100%;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--dim);}
 .wcol{background:var(--bg);display:flex;flex-direction:column;overflow:hidden;cursor:pointer;position:relative;}
 .wcol:active{opacity:0.7;}
 .wcol.past-col .wname,.wcol.past-col .wnum{color:var(--g2);}
 .wcol-head{padding:8px 6px;flex-shrink:0;border-bottom:1px solid var(--dim);}
 .wcol.today .wcol-head{border-top:2px solid var(--blue);}
-.wname{font-size:0.35rem;letter-spacing:0.12em;color:var(--g3);text-transform:uppercase;margin-bottom:3px;}
-.wnum{font-size:0.85rem;font-weight:700;color:var(--g3);}
+.wname{font-size:0.5rem;letter-spacing:0.1em;color:var(--g3);text-transform:uppercase;margin-bottom:3px;font-family:var(--font-typewriter);}
+.wnum{font-size:0.85rem;font-weight:700;color:var(--g3);font-family:var(--font-mono);}
 .wcol.today .wnum{color:var(--blue);}
 .wcol.active-col:not(.today) .wnum{color:var(--white);}
 .wtasks{flex:1;padding:6px 4px;overflow:hidden;display:flex;flex-direction:column;gap:3px;}
 .wt{display:flex;align-items:flex-start;gap:3px;}
 .wt-box{width:5px;height:5px;border:1px solid var(--g3);flex-shrink:0;margin-top:4px;border-radius:1px;}
-.wt-box.done{background:var(--done); border-color:var(--done);}
-.wt-txt{font-family:'Courier New',monospace;font-size:0.38rem;color:var(--g4);line-height:1.35;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;}
-.wt-txt.done{color:var(--done) !important;text-decoration:line-through;}
-.wt-more{font-size:0.36rem;color:var(--g3);margin-top:1px;}
+.wt-box.done{border-color:var(--blue); background:transparent;}
+.wt-txt{font-family:var(--font-mono);font-size:0.5rem;color:var(--g4);line-height:1.35;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;}
+.wt-txt.done{color:var(--g3) !important;text-decoration:line-through;opacity:0.4;}
+.wt-more{font-size:0.45rem;color:var(--g3);margin-top:1px;font-family:var(--font-mono);}
 
 /* modes */
 .v-day,.v-week{display:none;}
@@ -168,18 +212,89 @@ body.m-day .v-day{display:flex;}
 body.m-week .v-week{display:grid;}
 body.m-week .strip-wrap{display:none;}
 
-/* Toast (positioned elegantly above the footer signature, with extra safe spacing) */
-.toast-container{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:99;display:flex;flex-direction:column;align-items:center;}
-.toast{background:var(--focus-bg);border:1px solid var(--dim2);color:var(--g4);font-family:'Courier New',monospace;font-size:0.62rem;letter-spacing:0.12em;padding:6px 14px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;border-radius:2px;}
+/* ── NOTE PAGE ── */
+.note-page{
+  position:fixed;top:0;left:0;width:100%;height:100%;background:var(--bg);
+  z-index:1000;display:flex;flex-direction:column;
+  transform:translateX(100%);transition:transform .25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.note-page.active{transform:translateX(0);}
+.note-head{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px;border-bottom:1px solid var(--dim2);flex-shrink:0;
+}
+.note-title{font-size:1.1rem;font-weight:700;letter-spacing:0.05em;color:var(--white);font-family:var(--font-typewriter);}
+.note-back-btn{
+  background:none;border:1px solid var(--dim2);color:var(--white);padding:6px 14px;
+  cursor:pointer;font-family:var(--font-typewriter);font-size:0.62rem;letter-spacing:0.08em;
+  border-radius:2px;transition:border-color .15s, opacity .15s;display:flex;align-items:center;gap:6px;
+}
+.note-back-btn:active{opacity:0.6;}
+.note-body{flex:1;padding:16px;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+
+/* Typewriter-Style Placeholder Wrapper */
+.note-textarea-container{
+  position:relative;
+  flex:1;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start; /* 确保子项完全靠左对齐 */
+  margin-left: 22px; /* 精准向右偏移 22px，首字母 F 与上方 NOTE 标题中的第三个字母 T 达成垂直中心对齐 */
+}
+.note-textarea{
+  width:100%;flex:1;background:none;border:none;resize:none;outline:none;
+  font-family:var(--font-mono);font-size:16px;line-height:1.6;
+  color:var(--white);caret-color:var(--blue);-webkit-user-select:text;user-select:text;
+  position:relative;
+  z-index:2;
+  padding:0;
+  margin:0;
+  text-align:left; /* 强制文本靠左 */
+}
+
+/* 完美的复古终端式输入框占位符：文本拥有独立的 20% 透明度，而蓝色闪动光标 '_' 保持 100% 独立非透明状态。 */
+.note-placeholder {
+  position:absolute;
+  top:0;
+  left:0; 
+  font-family:var(--font-mono);
+  font-size:16px;
+  line-height:1.6;
+  pointer-events:none;
+  z-index:1;
+  display:block;
+  white-space:pre-wrap;
+  padding:0;
+  margin:0;
+  text-align:left; /* 强制占位符完全靠左 */
+}
+.note-placeholder-text {
+  color:var(--white);
+  opacity:0.20; /* 20% 优雅低透明度 */
+}
+.note-placeholder-cursor {
+  color: var(--blue); /* 亮丽高饱和蓝色 */
+  font-weight: bold;
+  opacity: 1; /* 保持不折损的不透明度 */
+  animation: cursor-blink 0.85s step-end infinite;
+}
+
+@keyframes cursor-blink {
+  from, to { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Toast */
+.toast-container{position:fixed;bottom:90px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:1001;display:flex;flex-direction:column;align-items:center;}
+.toast{background:var(--focus-bg);border:1px solid var(--dim2);color:var(--g4);font-family:var(--font-typewriter);font-size:0.62rem;letter-spacing:0.12em;padding:6px 14px;opacity:0;transform:translateY(8px);transition:opacity .2s,transform .2s;border-radius:2px;}
 .toast.show{opacity:1;transform:translateY(0);}
 
-/* Footer Signature (Tightened lines and overall padding) */
-.footer{flex-shrink:0;text-align:center;padding:6px 0 10px;background:none;position:relative;}
-.footer-slogan{font-family:'Courier New',monospace;font-size:0.56rem;letter-spacing:0.1em;color:var(--g3);margin-bottom:24px;opacity:0.85;} /* 隔2行标语间距 */
-.footer-line{font-family:'Courier New',monospace;font-size:0.56rem;letter-spacing:0.1em;color:var(--g3);line-height:1.35;}
+/* Footer */
+.footer{flex-shrink:0;text-align:center;padding:6px 0 24px;background:none;position:relative;}
+.footer-line{font-family:var(--font-typewriter);font-size:0.56rem;letter-spacing:0.1em;color:var(--g3);line-height:1.35;}
 .footer-line a{color:var(--g3);text-decoration:none;transition:color .15s;}
 .footer-line a:hover{color:var(--white);}
-.footer-corner{position:absolute;bottom:8px;cursor:pointer;opacity:0.4;transition:opacity .15s;background:none;border:none;display:flex;align-items:center;justify-content:center;padding:6px;font-size:1.1rem;line-height:1;}
+.footer-corner{position:absolute;bottom:22px;cursor:pointer;opacity:0.4;transition:opacity .15s;background:none;border:none;display:flex;align-items:center;justify-content:center;padding:6px;font-size:1.1rem;line-height:1;}
 .footer-corner:active{opacity:1;}
 .footer-corner.left{left:20px;}
 .footer-corner.right{right:20px;}
@@ -187,9 +302,7 @@ body.m-week .strip-wrap{display:none;}
 </head>
 <body class="m-day">
 
-<!-- TOP BAR -->
 <div class="bar">
-  <!-- Left: gear and Saturday button -->
   <div class="bar-left">
     <button class="gear-btn" id="gearBtn" onclick="toggleEditMode()" title="Toggle edit mode">
       <svg viewBox="0 0 24 24">
@@ -201,7 +314,6 @@ body.m-week .strip-wrap{display:none;}
     </button>
   </div>
 
-  <!-- center undo/redo -->
   <div class="bar-center">
     <button class="ur-btn" id="undoBtn" onclick="doUndo()" disabled title="Undo">
       <svg viewBox="0 0 24 24">
@@ -217,32 +329,31 @@ body.m-week .strip-wrap{display:none;}
     </button>
   </div>
 
-  <!-- Right: toggle week/day view -->
-  <button class="vtoggle" onclick="toggleView()">
-    <!-- Minimalist Line Loop-Swap (🔁) Style Icon -->
-    <svg class="tsv" viewBox="0 0 24 24">
-      <path d="M17 1l4 4-4 4"></path>
-      <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
-      <path d="M7 23l-4-4 4-4"></path>
-      <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
-    </svg>
-    <span id="tlabel">WEEK</span>
-  </button>
+  <div class="bar-right">
+    <button class="note-btn" onclick="openNotePage()" title="Open Notes">
+      NOTE
+    </button>
+
+    <button class="vtoggle" onclick="toggleView()" title="Switch View">
+      <svg class="tsv" viewBox="0 0 24 24">
+        <path d="M17 1l4 4-4 4"></path>
+        <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+        <path d="M7 23l-4-4 4-4"></path>
+        <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+      </svg>
+    </button>
+  </div>
 </div>
 
-<!-- STRIP (DAY VIEW ONLY - Strictly 7 Days) -->
 <div class="strip-wrap">
   <div class="strip" id="strip"></div>
 </div>
 
 <div class="main">
-  <!-- DAY VIEW -->
   <div class="day-view v-day">
-    <!-- Sub-header line -->
     <div class="dv-sub-head" id="dvSubHead">
       <div class="dv-name" id="dvName"></div>
       
-      <!-- Action buttons -->
       <div class="day-cp-wrap" id="dayCpWrap">
         <button class="day-cp-btn" id="dayCopyBtn" onclick="copyDayActive()" title="Copy entire day">
           <svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
@@ -255,20 +366,37 @@ body.m-week .strip-wrap{display:none;}
     <div class="tasks-scroll" id="tasksList"></div>
   </div>
   
-  <!-- WEEK VIEW -->
   <div class="week-view v-week" id="weekView"></div>
 </div>
 
-<!-- Toast Box Container -->
+<div class="note-page" id="notePage">
+  <div class="note-head">
+    <div class="note-title">NOTE</div>
+    <button class="note-back-btn" onclick="closeNotePage()">
+      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+      <span>SAVE & CLOSE</span>
+    </button>
+  </div>
+  <div class="note-body">
+    <div class="note-textarea-container">
+      <div class="note-placeholder" id="notePlaceholder">
+        <span class="note-placeholder-text">Fleeting idea</span><span class="note-placeholder-cursor">_</span>
+      </div>
+      <textarea class="note-textarea" id="noteTextarea" oninput="handleNoteInput()" onfocus="hidePlaceholder()" onblur="showPlaceholderIfEmpty()"></textarea>
+    </div>
+  </div>
+</div>
+
 <div class="toast-container">
   <div class="toast" id="toast"></div>
 </div>
 
-<!-- FOOTER -->
 <div class="footer">
   <button class="footer-corner left" onclick="openMeditation()" title="Zen Meditation">🧘</button>
   
-  <div class="footer-slogan">" 在 零 散 中 堆 砌 "</div>
   <div class="footer-line">Create by</div>
   <div class="footer-line"><a href="https://linktr.ee/theapEart" target="_blank">https://linktr.ee/theapEart</a></div>
   
@@ -276,6 +404,17 @@ body.m-week .strip-wrap{display:none;}
 </div>
 
 <script>
+// 当日星期标题完整英文格式（首字母大写）
+const FULL_DS = {
+  'SUN': 'Sunday',
+  'MON': 'Monday',
+  'TUE': 'Tuesday',
+  'WED': 'Wednesday',
+  'THU': 'Thursday',
+  'FRI': 'Friday',
+  'SAT': 'Saturday'
+};
+
 const DS=['SUN','MON','TUE','WED','THU','FRI','SAT'];
 const now=new Date();now.setHours(0,0,0,0);
 const TOD=now.getTime();
@@ -283,7 +422,7 @@ let active=TOD,mode='day';
 let editMode=false;
 
 // ── DATE CALCULATIONS ──
-// DAY strip shows strictly 7 days of the current week (Sun-Sat)
+// 标准 7 天，仅包含周日到周六（保证 Strip 滑块和 Week 网格只展示这 7 天）
 function get7DaysList(){
   const d=new Date(now);
   d.setDate(now.getDate()-now.getDay()); // Sunday of current week
@@ -294,36 +433,57 @@ function get7DaysList(){
   });
 }
 
-// WEEK view shows 8 columns: Previous Saturday + 7 days of current week
-function get8DaysList(){
-  const d=new Date(now);
-  d.setDate(now.getDate()-now.getDay()); // Sunday of current week
-  const prevSat=new Date(d);
-  prevSat.setDate(d.getDate()-1);
-  const week=Array.from({length:7},(_,i)=>{
-    const x=new Date(d);
-    x.setDate(d.getDate()+i);
-    return x;
-  });
-  return [prevSat, ...week];
-}
-
 const STRIP_DAYS = get7DaysList();
-const COMMON_DAYS = get8DaysList();
 
-// Calculate previous Saturday date objects
 const d_sunday = new Date(now);
 d_sunday.setDate(now.getDate() - now.getDay());
 const prevSat = new Date(d_sunday);
 prevSat.setDate(d_sunday.getDate() - 1);
 
-// Set top-left Saturday button text dynamically
 document.getElementById('satDate').textContent = prevSat.getDate();
+
+let lastActiveBeforeSat = TOD; // 缓存上一次非上周六的活动日期时间戳
 
 function dkey(d){return'tk16_'+d.toISOString().slice(0,10);}
 function load(d){try{return JSON.parse(localStorage.getItem(dkey(d))||'[]');}catch{return[];}}
 function saveD(d,a){localStorage.setItem(dkey(d),JSON.stringify(a));}
 function isPast(d){return d.getTime()<TOD;}
+
+// ── NOTE PAGE FUNCTIONS ──
+function openNotePage(){
+  const noteContent = localStorage.getItem('3eek_memo_note') || '';
+  document.getElementById('noteTextarea').value = noteContent;
+  handleNoteInput();
+  document.getElementById('notePage').classList.add('active');
+}
+
+function closeNotePage(){
+  const currentContent = document.getElementById('noteTextarea').value;
+  localStorage.setItem('3eek_memo_note', currentContent);
+  document.getElementById('notePage').classList.remove('active');
+  showToast('note saved');
+}
+
+function handleNoteInput() {
+  const val = document.getElementById('noteTextarea').value;
+  const placeholder = document.getElementById('notePlaceholder');
+  if (val.length > 0) {
+    placeholder.style.display = 'none';
+  } else {
+    placeholder.style.display = 'block';
+  }
+}
+
+function hidePlaceholder() {
+  document.getElementById('notePlaceholder').style.display = 'none';
+}
+
+function showPlaceholderIfEmpty() {
+  const val = document.getElementById('noteTextarea').value;
+  if (val.length === 0) {
+    document.getElementById('notePlaceholder').style.display = 'block';
+  }
+}
 
 // ── CLIPBOARD & STORAGE ──
 let dayClipboard=null;
@@ -371,7 +531,7 @@ function toggleEditMode(){
   document.getElementById('gearBtn').classList.toggle('active',editMode);
 }
 
-// ── TOAST (clean lowercase) ──
+// ── TOAST ──
 let _tt=null;
 function showToast(msg){
   const el=document.getElementById('toast');
@@ -443,7 +603,6 @@ async function pasteDayFromClipboard(){
 
   let tasks=load(d);
   
-  // Find first clean line
   let cleanStartIndex = tasks.length;
   for(let i=0; i<tasks.length; i++){
     let slice = tasks.slice(i);
@@ -471,7 +630,6 @@ const SVG_TR=`<svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"></polylin
 const SVG_PL=`<svg viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>`;
 const SVG_COPY=`<svg viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>`;
 const SVG_PASTE=`<svg viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="4" rx="1" ry="1"></rect><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path></svg>`;
-// Extra long double line drag handle (=)
 const SVG_DRAG=`<svg viewBox="0 0 24 24"><line x1="0" y1="9" x2="24" y2="9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><line x1="0" y1="15" x2="24" y2="15" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>`;
 
 // ── RENDER ROW ──
@@ -491,7 +649,7 @@ function makeRow(tasks,i,d,past){
     cb.onclick=()=>{tasks[i].done=!tasks[i].done;saveDU(d,tasks);rList(d,past);rStrip();};
   }
 
-  // CONTENT CONTAINER (Textarea + Action Row placed right underneath)
+  // CONTENT CONTAINER
   const contentWrap = document.createElement('div');
   contentWrap.className = 'row-content';
 
@@ -538,11 +696,10 @@ function makeRow(tasks,i,d,past){
   setTimeout(()=>{tx.style.height='auto';tx.style.height=tx.scrollHeight+'px';},0);
   contentWrap.appendChild(tx);
 
-  // ROW-ACTIONS: Placed below the text on the right
+  // ROW-ACTIONS
   const actGroup = document.createElement('div');
   actGroup.className = 'row-actions';
 
-  // Copy is ALWAYS available, even for past items
   const cpb=document.createElement('button');
   cpb.className='btn-ic';cpb.innerHTML=SVG_COPY;cpb.title='Copy row';
   cpb.onclick=()=>{
@@ -552,13 +709,11 @@ function makeRow(tasks,i,d,past){
   actGroup.appendChild(cpb);
 
   if(!past){
-    // Paste row button
     const psb=document.createElement('button');
     psb.className='btn-ic';psb.innerHTML=SVG_PASTE;psb.title='Paste row content';
     psb.onclick=()=>pasteRow(d,past,i);
     actGroup.appendChild(psb);
 
-    // Add row button
     const ab=document.createElement('button');ab.className='btn-ic';ab.innerHTML=SVG_PL;ab.title='Insert row below';
     ab.onclick=()=>{
       const txts=document.querySelectorAll('.ttxt');
@@ -568,7 +723,6 @@ function makeRow(tasks,i,d,past){
     };
     actGroup.appendChild(ab);
 
-    // Delete row button
     const dl=document.createElement('button');dl.className='btn-ic del';dl.innerHTML=SVG_TR;dl.title='Delete row';
     dl.onclick=()=>{tasks.splice(i,1);saveDU(d,tasks);rList(d,past);rStrip();};
     actGroup.appendChild(dl);
@@ -579,12 +733,11 @@ function makeRow(tasks,i,d,past){
   row.appendChild(cb);
   row.appendChild(contentWrap);
 
-  // DRAG HANDLE (Only rendered for non-past items, shown ONLY in Edit Mode)
+  // DRAG HANDLE
   if(!past){
     const dh=document.createElement('div');
     dh.className='drag-handle';dh.innerHTML=SVG_DRAG;dh.title='Drag to reorder';
 
-    // Touch event dragging
     dh.addEventListener('touchstart',e=>{
       if(!editMode)return;
       e.stopPropagation();
@@ -626,7 +779,6 @@ function makeRow(tasks,i,d,past){
       dragSrcIdx=null;
     },{passive:true});
 
-    // Desktop/Mouse dragging (Highly Optimized Index-based Transfer)
     dh.draggable=true;
     dh.addEventListener('dragstart',e=>{
       if(!editMode)return;
@@ -659,7 +811,6 @@ function makeRow(tasks,i,d,past){
   return row;
 }
 
-// Fixed precise reorder implementation to completely eradicate deletion/empty bug
 function reorderTasks(d, fromIdx, toIdx) {
   const currentTasks = load(d);
   if(fromIdx < 0 || fromIdx >= currentTasks.length || toIdx < 0 || toIdx >= currentTasks.length) return;
@@ -675,7 +826,6 @@ const DEFAULT_ROWS=5;
 function rList(d,past){
   const el=document.getElementById('tasksList');el.innerHTML='';
   const tasks=load(d);
-  // Guarantee exact empty rows dynamically
   while(tasks.length<DEFAULT_ROWS)tasks.push({text:'',done:false});
   saveD(d,tasks);
 
@@ -695,7 +845,7 @@ function rList(d,past){
     const ar=document.createElement('div');ar.className='add-row';
     const inp=document.createElement('input');
     inp.className='add-inp';inp.type='text';
-    inp.placeholder=''; // Removed placeholder
+    inp.placeholder=''; 
     inp.setAttribute('enterkeyhint','next');
     inp.addEventListener('paste',function(e){
       e.preventDefault();
@@ -722,16 +872,17 @@ function rList(d,past){
 
 function rStrip(){
   const s=document.getElementById('strip');s.innerHTML='';
+  
+  // 严格只加载标准的 7 天滑块（上周六 SAT 剔除在外）
   STRIP_DAYS.forEach(d=>{
     const past=isPast(d),tod=d.getTime()===TOD,act=d.getTime()===active;
     const b=document.createElement('button');
     b.className='dpill'+(tod?' today':'')+(past&&!tod?' past':'')+(act?' active':'')+(load(d).filter(t=>t.text.trim()).length?' has-tasks':'');
-    b.innerHTML=`<div class="pname">${DS[d.getDay()]}</div><div class="pnum">${d.getDate()}</div><div class="pdot"></div>`;
+    b.innerHTML=`<div class="pname">${DS[d.getDay()]}</div><div class="pnum">${d.getDate()}</div>`;
     b.onclick=()=>{active=d.getTime();goDay(d);};
     s.appendChild(b);
   });
   
-  // Highlight top-left SAT button if active is the previous Saturday
   const satBtn = document.getElementById('satBtn');
   if (active === prevSat.getTime()) {
     satBtn.classList.add('active');
@@ -744,7 +895,9 @@ function rStrip(){
 
 function rWeek(){
   const wv=document.getElementById('weekView');wv.innerHTML='';
-  COMMON_DAYS.forEach(d=>{
+  
+  // 保持网格仅为标准的 7 栏（上周六 SAT 剔除在外）
+  STRIP_DAYS.forEach(d=>{
     const past=isPast(d),tod=d.getTime()===TOD,act=d.getTime()===active;
     const col=document.createElement('div');
     col.className='wcol'+(tod?' today':'')+(past?' past-col':'')+(act?' active-col':'');
@@ -762,30 +915,46 @@ function rWeek(){
   });
 }
 
+// SAT 按钮：点击第一次跳转到旧日（SAT），点击第二次回到上一步
 function goPrevSat(){
-  active = prevSat.getTime();
-  goDay(prevSat);
+  const satTime = prevSat.getTime();
+  if (active === satTime) {
+    // 已经在上周六，点击第二次：回到跳转前的那一步
+    active = lastActiveBeforeSat;
+    goDay(new Date(lastActiveBeforeSat));
+  } else {
+    // 第一次点击：记录当前的活动日期，然后跳转到上周六
+    lastActiveBeforeSat = active;
+    active = satTime;
+    goDay(prevSat);
+  }
 }
 
+// 统一由 goDay 加载单日数据
 function goDay(d){
-  active=d.getTime();mode='day';
-  document.body.className='m-day'+(editMode?' edit-mode':'');
-  document.getElementById('tlabel').textContent='WEEK';
-  rStrip();rDay();
+  const nextActive = d.getTime();
+  // 只有在跳转目标不是周六时，才更新“非周六的最近活动日期”
+  if (nextActive !== prevSat.getTime()) {
+    lastActiveBeforeSat = nextActive;
+  }
+  active = nextActive;
+  mode = 'day';
+  document.body.className = 'm-day' + (editMode ? ' edit-mode' : '');
+  rStrip();
+  rDay();
 }
 
 function toggleView(){
   if(mode==='day'){
     mode='week';document.body.className='m-week'+(editMode?' edit-mode':'');
-    document.getElementById('tlabel').textContent='DAY';
-    document.getElementById('weekView').style.gridTemplateColumns='repeat(8,1fr)';
+    // 网格固定为标准的 7 栏布局
+    document.getElementById('weekView').style.gridTemplateColumns='repeat(7,1fr)';
     rWeek();
   } else {
     goDay(new Date(active));
   }
 }
 
-// Focus management helper
 function focusNth(n){
   setTimeout(()=>{
     const rows=document.querySelectorAll('.ttxt:not([readonly])');
@@ -793,7 +962,7 @@ function focusNth(n){
   },25);
 }
 
-// Paste/past day constraints
+// 剪贴板按钮显示控制
 function updateDayCPBtns(){
   const d=new Date(active);
   const past=isPast(d);
@@ -806,11 +975,13 @@ function updateDayCPBtns(){
   }
 }
 
-// Render single day logic
 function rDay(){
   const d=new Date(active),past=isPast(d);
   const nm=document.getElementById('dvName');
-  nm.textContent=DS[d.getDay()];
+  // 首字母大写的完整拼写（Sunday, Monday 等）
+  const shortName = DS[d.getDay()];
+  const fullName = FULL_DS[shortName] || shortName;
+  nm.textContent = fullName;
   nm.className='dv-name'+(past?' is-past':'');
 
   rList(d,past);
